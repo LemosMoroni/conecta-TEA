@@ -1,0 +1,385 @@
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.5";
+  };
+  public: {
+    Tables: {
+      chat_messages: {
+        Row: {
+          archived_at: string | null;
+          content: string;
+          created_at: string;
+          id: string;
+          role: string;
+          user_id: string;
+        };
+        Insert: {
+          archived_at?: string | null;
+          content: string;
+          created_at?: string;
+          id?: string;
+          role: string;
+          user_id: string;
+        };
+        Update: {
+          archived_at?: string | null;
+          content?: string;
+          created_at?: string;
+          id?: string;
+          role?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      contacts: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_emergency: boolean | null;
+          name: string;
+          notes: string | null;
+          phone: string | null;
+          role: string | null;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_emergency?: boolean | null;
+          name: string;
+          notes?: string | null;
+          phone?: string | null;
+          role?: string | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_emergency?: boolean | null;
+          name?: string;
+          notes?: string | null;
+          phone?: string | null;
+          role?: string | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      emotions: {
+        Row: {
+          created_at: string;
+          emoji: string;
+          id: string;
+          intensity: number | null;
+          label: string | null;
+          note: string | null;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          emoji: string;
+          id?: string;
+          intensity?: number | null;
+          label?: string | null;
+          note?: string | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          emoji?: string;
+          id?: string;
+          intensity?: number | null;
+          label?: string | null;
+          note?: string | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      events: {
+        Row: {
+          category: string | null;
+          created_at: string;
+          description: string | null;
+          emoji: string | null;
+          ends_at: string | null;
+          id: string;
+          reminder_minutes: number | null;
+          starts_at: string;
+          title: string;
+          user_id: string;
+        };
+        Insert: {
+          category?: string | null;
+          created_at?: string;
+          description?: string | null;
+          emoji?: string | null;
+          ends_at?: string | null;
+          id?: string;
+          reminder_minutes?: number | null;
+          starts_at: string;
+          title: string;
+          user_id: string;
+        };
+        Update: {
+          category?: string | null;
+          created_at?: string;
+          description?: string | null;
+          emoji?: string | null;
+          ends_at?: string | null;
+          id?: string;
+          reminder_minutes?: number | null;
+          starts_at?: string;
+          title?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      location_pings: {
+        Row: {
+          accuracy_m: number | null;
+          created_at: string;
+          id: string;
+          lat: number;
+          lng: number;
+          user_id: string;
+        };
+        Insert: {
+          accuracy_m?: number | null;
+          created_at?: string;
+          id?: string;
+          lat: number;
+          lng: number;
+          user_id: string;
+        };
+        Update: {
+          accuracy_m?: number | null;
+          created_at?: string;
+          id?: string;
+          lat?: number;
+          lng?: number;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      locations: {
+        Row: {
+          created_at: string;
+          id: string;
+          lat: number;
+          lng: number;
+          name: string;
+          radius_m: number | null;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          lat: number;
+          lng: number;
+          name: string;
+          radius_m?: number | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          lat?: number;
+          lng?: number;
+          name?: string;
+          radius_m?: number | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      profiles: {
+        Row: {
+          ai_style: string | null;
+          child_pin: string | null;
+          created_at: string;
+          crianca_idade: number | null;
+          crianca_nome: string | null;
+          font_scale: number | null;
+          id: string;
+          location_sharing: boolean | null;
+          low_stimulus: boolean | null;
+          reduce_motion: boolean | null;
+          responsavel_nome: string | null;
+          theme: string | null;
+          tts_speed: number | null;
+          tts_voice: string | null;
+          tts_volume: number | null;
+          updated_at: string;
+        };
+        Insert: {
+          ai_style?: string | null;
+          child_pin?: string | null;
+          created_at?: string;
+          crianca_idade?: number | null;
+          crianca_nome?: string | null;
+          font_scale?: number | null;
+          id: string;
+          location_sharing?: boolean | null;
+          low_stimulus?: boolean | null;
+          reduce_motion?: boolean | null;
+          responsavel_nome?: string | null;
+          theme?: string | null;
+          tts_speed?: number | null;
+          tts_voice?: string | null;
+          tts_volume?: number | null;
+          updated_at?: string;
+        };
+        Update: {
+          ai_style?: string | null;
+          child_pin?: string | null;
+          created_at?: string;
+          crianca_idade?: number | null;
+          crianca_nome?: string | null;
+          font_scale?: number | null;
+          id?: string;
+          location_sharing?: boolean | null;
+          low_stimulus?: boolean | null;
+          reduce_motion?: boolean | null;
+          responsavel_nome?: string | null;
+          theme?: string | null;
+          tts_speed?: number | null;
+          tts_voice?: string | null;
+          tts_volume?: number | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      [_ in never]: never;
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+};
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R;
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
+      }
+      ? R
+      : never
+    : never;
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I;
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I;
+      }
+      ? I
+      : never
+    : never;
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U;
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U;
+      }
+      ? U
+      : never
+    : never;
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never;
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    keyof DefaultSchema["CompositeTypes"] | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never;
+
+export const Constants = {
+  public: {
+    Enums: {},
+  },
+} as const;
